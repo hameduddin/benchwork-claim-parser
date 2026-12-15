@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchwork-claim-parser"
+version = "0.1.0"
+description = "Multi-task patent claim shallow and dependency parser (POS, BIO chunks, UD dependencies)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+keywords = ["patent", "nlp", "dependency-parser", "claims", "biaffine", "coreml", "onnx"]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1", "transformers>=4.40"]
+
+[project.scripts]
+benchwork-claim-parser = "benchwork_claim_parser:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+*.egg-info/
+# Large model weights (upload to Hugging Face Hub or track via Git LFS)
+weights/

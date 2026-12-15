@@ -1,0 +1,11 @@
+# GPU box dependencies for silver_parse_gpu.py and train_c2.py (Python 3.10+, CUDA 12+)
+torch>=2.3.0
+transformers>=4.44.0,<4.50.0
+spacy>=3.8.0,<4.0.0
+spacy-transformers>=1.3.8
+stanza>=1.10.0
+tqdm>=4.66.0
+numpy>=1.26.0
+
+# Apple Silicon macOS dependencies for export_coreml.py (offline Core ML export + benchmark):
+#   pip install "torch>=2.3.0" "transformers>=4.44.0,<4.50.0" "numpy>=1.26.0" "coremltools>=8.0"

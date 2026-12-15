@@ -1,0 +1,16 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+The trained model weights for `benchwork-claim-parser` (`best.pt`,
+`c2_parser.mlmodelc`, and derivative ONNX/Core ML exports) are licensed under
+the Creative Commons Attribution-ShareAlike 4.0 International License.
+
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution:
+- Base encoder: `nreimers/MiniLMv2-L6-H384-distilled-from-RoBERTa-Large`
+  (Apache-2.0 / MIT).
+- Silver dependency parse teacher: Stanford Stanza `default_accurate`
+  (Apache-2.0 code), trained on Universal Dependencies English Web Treebank
+  (UD English-EWT) and UD English-GUM (CC BY-SA 4.0), adapted with
+  patent-claim structural repairs and Benchwork gold adjudication.
+- Claim text corpus: USPTO Granted Patent Claims (1976-2026), public domain.
