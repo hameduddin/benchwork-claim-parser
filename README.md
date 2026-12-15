@@ -25,18 +25,18 @@ Given a tokenized patent claim, `benchwork-claim-parser` jointly predicts:
 - **9 BIO phrase chunk tags** (`O`, `B/I-NP`, `B/I-VP`, `B/I-PP`, `B/I-CLAUSE`)
 - **31 Universal Dependencies relations + Biaffine dependency arcs** decoded with **Chu-Liu-Edmonds single-root MST** (supporting `(preamble + element)` windowing for arbitrarily long patent claims)
 
-## Gold Dev Benchmark Results (`c2-minilm-l6-cased-gold`, 18,611 tokens)
+## Gold Dev Benchmark Results (`c2-minilm-l6-cased-gold`, Epoch 6 Best, 18,611 tokens)
 
 | Metric | Score |
 |---|---:|
-| **BIO NP F1** | **99.14%** |
-| **BIO Token Accuracy** | **99.59%** |
-| **POS Accuracy** | **98.45%** |
-| **Verb / Non-Verb Accuracy** | **99.39%** |
-| **UAS (Unlabeled Attachment)** | **95.28%** |
-| **LAS (Labeled Attachment)** | **93.81%** |
-| **Core ML Latency (bucket 128, CPU)** | **16 ms p50 / 20 ms p95** |
-| **PyTorch ↔ Core ML Argmax Flips** | **0 / 1,146 positions (0 ppm)** |
+| **BIO NP F1** | **99.16%** |
+| **BIO Token Accuracy** | **99.60%** |
+| **POS Accuracy** | **98.65%** |
+| **Verb / Non-Verb Accuracy** | **99.49%** |
+| **UAS (Unlabeled Attachment)** | **95.34%** |
+| **LAS (Labeled Attachment)** | **93.92%** |
+| **Core ML Latency (buckets 128 / 256 / 512, CPU)** | **16 ms / 36 ms / 83 ms p50** |
+| **PyTorch ↔ Core ML / ONNX Argmax Flips** | **0 ppm (exact match)** |
 
 ## Licensing
 
@@ -80,6 +80,12 @@ for t in tokens {
 }
 ```
 
-## Training & Export
+## Documentation & Training
 
-Full training, active-learning adjudication, Core ML `EnumeratedShapes` (`128/256/512`) export, and parity tools live under `training/` (see `training/train_c2.py` and `training/export_coreml.py`), plus `scripts/export_onnx.py` for ONNX export.
+- [docs/MODEL-CARD.md](docs/MODEL-CARD.md) — full architecture, short/medium/long benchmark breakdown, latency/parity tables, and limitations
+- [docs/dependency-guideline.md](docs/dependency-guideline.md) — patent-claim dependency annotation guidelines
+- [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) — encoder, teacher, and corpus attribution
+- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup & PR checklist
+- `training/` — full training, active-learning adjudication, Core ML `EnumeratedShapes` (`128/256/512`) export, and parity tools (`training/train_c2.py`, `training/export_coreml.py`), plus `scripts/export_onnx.py` for ONNX export.
+
+> **Disclaimer:** Syntactic parses are linguistic analysis aids only and do not constitute legal claim construction or infringement/validity opinions.
