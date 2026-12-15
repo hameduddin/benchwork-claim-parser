@@ -14,6 +14,8 @@ dependencies = ["numpy>=1.24"]
 
 [project.optional-dependencies]
 torch = ["torch>=2.1", "transformers>=4.40"]
+onnx = ["onnxruntime>=1.17", "tokenizers>=0.15"]
+hub = ["huggingface-hub>=0.23"]
 
 [project.scripts]
 benchwork-claim-parser = "benchwork_claim_parser:main"

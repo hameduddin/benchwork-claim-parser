@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import shutil
 import sys
 
 import torch
@@ -21,7 +22,7 @@ def main() -> None:
     ap.add_argument("--weights", default="weights/pytorch", help="Directory containing best.pt & config.json")
     ap.add_argument("--out", default="weights/onnx/c2_parser.onnx", help="Output ONNX file")
     ap.add_argument("--seq-len", type=int, default=128)
-    ap.add_argument("--opset", type=int, default=17)
+    ap.add_argument("--opset", type=int, default=18)
     args = ap.parse_args()
 
     wdir = pathlib.Path(args.weights)
@@ -55,6 +56,10 @@ def main() -> None:
 
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    ext_data = out_path.with_suffix(out_path.suffix + ".data")
+    if ext_data.exists():
+        ext_data.unlink()
+
     torch.onnx.export(
         wrapper,
         (packed,),
@@ -63,8 +68,16 @@ def main() -> None:
         output_names=["pos_logits", "bio_logits", "arc_logits", "rel_dep_proj", "rel_head_vec"],
         dynamic_axes={"packed_inputs": {1: "seq_len"}},
         opset_version=args.opset,
+        external_data=False,
     )
-    print(f"Exported ONNX parser -> {out_path}")
+    (out_path.parent / "config.json").write_bytes((wdir / "config.json").read_bytes())
+    tok_src = wdir / "tokenizer"
+    tok_dst = out_path.parent / "tokenizer"
+    if tok_src.exists():
+        if tok_dst.exists():
+            shutil.rmtree(tok_dst)
+        shutil.copytree(tok_src, tok_dst)
+    print(f"Exported self-contained ONNX parser -> {out_path}")
 
 
 if __name__ == "__main__":

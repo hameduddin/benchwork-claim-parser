@@ -48,6 +48,7 @@ Given a tokenized patent claim, `benchwork-claim-parser` jointly predicts:
 Binary weights are staged locally under `weights/` (gitignored; publish via Hugging Face Hub or Git LFS):
 - `weights/pytorch/` — `best.pt`, `config.json`, `tokenizer/`, `gold_dev_history.json`
 - `weights/coreml/` — `c2_parser.mlmodelc`, `labels.json`, `manifest.json`, `vocab.txt`, `merges.txt`
+- `weights/onnx/` — `c2_parser.onnx` (116 MB single self-contained file, 0 flips vs PyTorch), `config.json`, `tokenizer/`
 
 ## Python Quickstart
 
@@ -58,7 +59,9 @@ pip install -e ".[torch]"
 ```python
 from benchwork_claim_parser import ClaimParser
 
-parser = ClaimParser.load("weights/pytorch", device="cpu")
+parser = ClaimParser.load("weights/onnx", backend="onnx")  # or weights/pytorch
+# Or download automatically from Hugging Face Hub:
+# parser = ClaimParser.from_pretrained("benchwork/benchwork-claim-parser", backend="onnx")
 tokens = parser.parse(["A", "method", "comprising", ":", "receiving", "a", "signal", "."])
 for t in tokens:
     print(f"{t.word:12s} {t.pos:5s} {t.bio:8s} head={t.head:2d} rel={t.rel}")
