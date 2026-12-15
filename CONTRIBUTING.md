@@ -12,14 +12,14 @@ pip install -e .
 python3 -m unittest discover -s tests -v
 ```
 
-### Swift (macOS / Linux where supported)
+### Swift on macOS and Linux
 ```bash
 swift test
 ```
 
 ## Pull Request Checklist
 
-- Keep Python and Swift runtimes behaviorally aligned (determinism and exact parity are core invariants).
-- Do not commit large binary model weights directly into Git history — binary artifacts belong on Hugging Face Hub or GitHub Releases (see `.gitignore`).
-- Update tests and documentation (`README.md`, `docs/`) for any public API or schema change.
-- Confirm that all contributions comply with the repository's licensing (`LICENSE` and any `LICENSE-DATA` / `LICENSE-WEIGHTS` files).
+- Keep Python and Swift runtimes behaviourally aligned. Determinism and exact parity are core invariants.
+- Do not commit large binary model weights directly into Git history. Binary artifacts belong on Hugging Face Hub or GitHub Releases, as configured in `.gitignore`.
+- Update tests and documentation, including `README.md` and `docs/`, for any public API or schema change.
+- Confirm that all contributions comply with the repository's licensing in `LICENSE` and any `LICENSE-DATA` or `LICENSE-WEIGHTS` files.
