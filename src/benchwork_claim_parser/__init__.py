@@ -125,7 +125,7 @@ class ClaimParser:
     @classmethod
     def from_pretrained(
         cls,
-        repo_id: str = "benchwork/benchwork-claim-parser",
+        repo_id: str = "hameduddin/benchwork-claim-parser",
         *,
         backend: Literal["auto", "pytorch", "onnx"] = "onnx",
         device: str = "cpu",

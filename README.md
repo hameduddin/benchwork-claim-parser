@@ -61,7 +61,7 @@ from benchwork_claim_parser import ClaimParser
 
 parser = ClaimParser.load("weights/onnx", backend="onnx")  # or weights/pytorch
 # Or download automatically from Hugging Face Hub:
-# parser = ClaimParser.from_pretrained("benchwork/benchwork-claim-parser", backend="onnx")
+# parser = ClaimParser.from_pretrained("hameduddin/benchwork-claim-parser", backend="onnx")
 tokens = parser.parse(["A", "method", "comprising", ":", "receiving", "a", "signal", "."])
 for t in tokens:
     print(f"{t.word:12s} {t.pos:5s} {t.bio:8s} head={t.head:2d} rel={t.rel}")
